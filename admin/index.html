@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Library Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar panel">
+      <div class="brand-block">
+        <p class="eyebrow">School Library / Admin Desk</p>
+        <h1>Book Hire Dashboard</h1>
+        <p class="lede">
+          Monitor borrowed titles, shelf pressure, and return priorities from one front-end dashboard built for the librarian desk.
+        </p>
+
+        <div class="hero-tags">
+          <span class="hero-tag">Circulation</span>
+          <span class="hero-tag">Returns</span>
+          <span class="hero-tag">Catalog Watch</span>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <div class="today-card">
+          <span class="meta-label">Today</span>
+          <strong id="todayDate">Loading...</strong>
+          <span class="meta-note">Browser-only prototype. Records stay in this device.</span>
+        </div>
+
+        <div class="desk-card">
+          <span class="meta-label">Desk Note</span>
+          <p>Use the search box to filter the collection fast, and reset sample data whenever you want the original demo records back.</p>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="ghost-button" id="resetDataButton">Reset sample data</button>
+          <span class="pill">Static prototype</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <article class="hero-panel signal-panel">
+        <div class="section-heading inverted">
+          <div>
+            <p class="section-kicker">Overview</p>
+            <h2>Collection pulse</h2>
+          </div>
+          <span class="badge">Live browser data</span>
+        </div>
+
+        <div class="summary-grid" id="summaryGrid"></div>
+      </article>
+
+      <article class="hero-panel note-panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Workflow</p>
+            <h2>Desk priorities</h2>
+          </div>
+        </div>
+
+        <div class="note-stack">
+          <div class="note-item">
+            <strong>Check urgent returns first</strong>
+            <p>Use the attention board to pick up overdue or due-soon titles before processing regular traffic.</p>
+          </div>
+
+          <div class="note-item">
+            <strong>Watch low stock shelves</strong>
+            <p>Titles with two or fewer copies left need tighter control during busy class projects.</p>
+          </div>
+
+          <div class="note-item">
+            <strong>Review recent desk activity</strong>
+            <p>The timeline helps confirm what was returned or flagged during the latest circulation changes.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="dashboard-panel inventory-panel panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Collection</p>
+            <h2>Available titles</h2>
+          </div>
+          <label class="search-field">
+            <span>Search</span>
+            <input type="search" id="catalogSearch" placeholder="Title, author, genre or shelf">
+          </label>
+        </div>
+
+        <div id="inventoryList" class="inventory-list"></div>
+      </section>
+
+      <aside class="dashboard-panel queue-panel panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Priority</p>
+            <h2>Attention board</h2>
+          </div>
+        </div>
+
+        <div id="attentionBoard" class="attention-board"></div>
+      </aside>
+
+      <section class="dashboard-panel hires-panel panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Tracking</p>
+            <h2>Active hires</h2>
+          </div>
+          <span class="badge">Return books below</span>
+        </div>
+
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Book</th>
+                <th>Issued</th>
+                <th>Due</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="hireRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dashboard-panel activity-panel panel">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Timeline</p>
+            <h2>Recent activity</h2>
+          </div>
+          <span class="badge muted">Sample events + your changes</span>
+        </div>
+
+        <ul id="activityList" class="activity-list"></ul>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      School library admin prototype with no backend connection.
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
